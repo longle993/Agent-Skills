@@ -9,6 +9,8 @@ Tuân theo quy ước API của dự án và giữ hợp đồng mà bên gọi 
 
 ## Chọn mẫu theo endpoint
 
+Trước khi viết code, đọc [PLAN](PLAN.md) để phân loại yêu cầu theo luồng **thêm mới**, **chỉnh sửa** hoặc **refactor**, chọn skill cần dùng và xác định cách kiểm chứng. Khi yêu cầu có nhiều loại thay đổi, chọn luồng cho từng phần.
+
 - **Endpoint nghiệp vụ mới** — Dùng `BaseController → IApiRequest.ToRequest() → MediatR → handler ở Application`. Khi cần truy cập dữ liệu, đi qua `interface ở Application → triển khai ở Persistence → AppDbContext`. Đặt quyết định nghiệp vụ trong ca sử dụng và ánh xạ HTTP ở tầng API.
 - **Endpoint hiện có** — Lần theo route, cách binding, policy và response. Giữ cách triển khai tại chỗ và hành vi mà bên gọi quan sát được, trừ phần yêu cầu cần thay đổi. `LopController` là ví dụ gọi trực tiếp `SendAsync` và ánh xạ lỗi trong action.
 - **Luồng Identity** — Theo luồng xác thực sẵn có. Ví dụ, `AuthController` giao việc đăng nhập cho `SignInManager` và có hợp đồng HTTP riêng.
