@@ -9,7 +9,7 @@ Dùng `App_Data/Controllers/Report/{Controller}.xml` khi tác vụ cần mẫu i
 
 Nếu dữ liệu chính ở bảng hai, Grid dùng Filter `id="1"` và Excel đọc `!2.column`, ví dụ lọc in bằng `[2$sysprint = 1]`. Nếu báo cáo hiện có trả hai bảng thông tin trước dữ liệu chính và gói sửa giữ hợp đồng đó, các chỉ số là `id="2"`, `!3.column` và `[3$sysprint = 1]` khi lọc in. Giữ thứ tự của các result set hiện có khi sửa hẹp.
 
-[SPEC mẫu in](spec/SPEC_report-print.md) · [SPEC Excel](spec/SPEC_report-excel.md)
+[SPEC mẫu in](../../spec/SPEC_report-print.md) · [SPEC Excel](../../spec/SPEC_report-excel.md)
 
 ## Format XML sau khi thực hiện
 

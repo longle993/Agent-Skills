@@ -7,7 +7,7 @@
 - Liệt kê thứ tự result set từ toàn bộ `Processing`: phần thông tin lọc nếu có, kết quả từ `EXEC` và result set phụ của framework nếu có. Một số mẫu có result set thông tin lọc trong Store, một số tạo tại `Processing`. Xác định nơi tạo từ module thực tế và tránh thêm một bản lặp làm lệch chỉ số. Đối chiếu khóa, alias, kiểu, `systotal`, `sysprint` và `sysorder` theo dòng chi tiết, dòng tổng và mẫu in đang dùng.
 - Giữ kiểm tra quyền phía Store theo pattern dự án. Nếu truy vấn dùng SQL động hoặc bảng phân kỳ, mở đúng mục của SPEC, xác minh helper và tên bảng từ checkout, giữ điều kiện phân quyền và cơ chế kiểm khóa của framework. Không suy ra logic báo cáo tồn, dư hoặc công thức nghiệp vụ từ tên báo cáo.
 
-[SPEC Filter](spec/SPEC_report-filter.md) · [SPEC Store](spec/SPEC_report-store.md)
+[SPEC Filter](../../spec/SPEC_report-filter.md) · [SPEC Store](../../spec/SPEC_report-store.md)
 
 ## Format và tương thích SQL Server
 
