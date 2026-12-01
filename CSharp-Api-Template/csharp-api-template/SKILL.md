@@ -1,34 +1,34 @@
 ---
 name: csharp-api-template
-description: Use when adding, changing, planning, or reviewing a C# ASP.NET Core API endpoint in QuanLyThieuNhi, including HTTP contracts, MediatR use cases, authorization, and EF Core persistence.
+description: Dùng khi thiết kế, triển khai, sửa hoặc review endpoint C# ASP.NET Core trong QuanLyThieuNhi, gồm hợp đồng HTTP, MediatR, phân quyền và lưu dữ liệu bằng EF Core.
 ---
 
-# QuanLyThieuNhi API template
+# Mẫu API cho QuanLyThieuNhi
 
-Use the local API conventions and preserve the contract existing callers depend on. Read [the stage rules](references/stages.md) before planning, editing, or reviewing an endpoint. Use the current working tree as evidence and distinguish reference patterns from incomplete code.
+Tuân theo quy ước API của dự án và giữ hợp đồng mà bên gọi đang sử dụng. Đọc [hướng dẫn theo từng giai đoạn](references/stages.md) trước khi lập kế hoạch, viết code hoặc review. Đối chiếu mã nguồn hiện tại để nhận ra phần nào có thể làm mẫu và phần nào còn dang dở.
 
-## Choose the path
+## Chọn mẫu theo endpoint
 
-- **New business endpoint** — Follow `BaseController → IApiRequest.ToRequest() → MediatR → Application handler`. When data access is needed, follow `Application interface → Persistence implementation → AppDbContext`. Keep business decisions in the use case and HTTP mapping at the API boundary.
-- **Existing endpoint** — Trace the current route, binding, policy, and response first. Keep the local style and caller-visible behavior unless the task requires a change. `LopController` illustrates direct `SendAsync` and action-local error mapping.
-- **Identity flow** — Match the existing authentication flow. For example, `AuthController` delegates sign-in to `SignInManager` with its own endpoint contract.
+- **Endpoint nghiệp vụ mới** — Dùng `BaseController → IApiRequest.ToRequest() → MediatR → handler ở Application`. Khi cần truy cập dữ liệu, đi qua `interface ở Application → triển khai ở Persistence → AppDbContext`. Đặt quyết định nghiệp vụ trong ca sử dụng và ánh xạ HTTP ở tầng API.
+- **Endpoint hiện có** — Lần theo route, cách binding, policy và response. Giữ cách triển khai tại chỗ và hành vi mà bên gọi quan sát được, trừ phần yêu cầu cần thay đổi. `LopController` là ví dụ gọi trực tiếp `SendAsync` và ánh xạ lỗi trong action.
+- **Luồng Identity** — Theo luồng xác thực sẵn có. Ví dụ, `AuthController` giao việc đăng nhập cho `SignInManager` và có hợp đồng HTTP riêng.
 
-## Implement with TDD
+## Triển khai theo TDD
 
-Use Red-Green-Refactor for new API code and behavior changes. First write a focused test for the behavior and run it to confirm it fails for the expected reason. Make the smallest implementation that passes the test, then refactor if needed and rerun the relevant checks.
+Dùng chu trình Red–Green–Refactor cho code API mới và thay đổi hành vi. Viết test tập trung vào hành vi cần có, rồi chạy để xác nhận test thất bại đúng lý do. Triển khai phần tối thiểu để test đạt, chỉnh lại mã nếu cần và chạy lại các kiểm tra liên quan.
 
-## Work through the stages
+## Các giai đoạn triển khai
 
-| Stage | Evidence to establish |
+| Giai đoạn | Cần xác nhận |
 |---|---|
-| 1. Contract | HTTP verb/path, input sources, caller-visible outcomes, caller and resource scope, and any retry semantics. |
-| 2. API | Binding and request mapping line up with MediatR types. Status, body, error envelope, and OpenAPI agree. A create location resolves to the GET route when the response is `201 Created`. |
-| 3. Authorization | The selected auth scheme and policy enforce who can act on which resource. Verify relevant allowed and denied outcomes. |
-| 4. Application | Handler and applicable validator are discoverable and typed consistently. The use case enforces the right rules and forwards cancellation. |
-| 5. Domain | The change respects allowed fields, state transitions, and invariants. Each successful update refreshes `UpdatedAt` for the affected record with that column. |
-| 6. Persistence and wiring | The save owner, effective EF model, service registration, and any required storage guarantees match the use case. |
-| 7. Verification | Check the affected execution path and report results and limits. Attribute pre-existing failures separately. |
+| 1. Hợp đồng | Phương thức và đường dẫn HTTP, nguồn đầu vào, kết quả phía gọi nhận được, đối tượng được gọi, phạm vi tài nguyên và hành vi khi gửi lại request. |
+| 2. API | Kiểu request khớp từ binding và ánh xạ đến MediatR. Status, body, cấu trúc lỗi và OpenAPI thống nhất. Với `201 Created`, `Location` dẫn tới đúng tài nguyên qua GET. |
+| 3. Phân quyền | Cơ chế xác thực và policy xác định đúng ai được thao tác trên tài nguyên nào. Kiểm tra các trường hợp được phép và bị từ chối. |
+| 4. Application | Handler và validator liên quan được đăng ký, đồng nhất kiểu dữ liệu, thực thi quy tắc nghiệp vụ và truyền token hủy. |
+| 5. Domain | Tuân thủ các trường được phép sửa, chuyển trạng thái và bất biến nghiệp vụ. Mọi cập nhật thành công của bản ghi có cột `UpdatedAt` đều làm mới giá trị cột đó. |
+| 6. Persistence và đăng ký dịch vụ | Xác định điểm lưu, mô hình EF thực tế, đăng ký dịch vụ và các ràng buộc lưu trữ cần thiết. |
+| 7. Kiểm chứng | Kiểm tra các đường chạy bị ảnh hưởng. Báo kết quả, giới hạn kiểm chứng và lỗi đã có từ trước. |
 
-Apply every relevant stage. Use the observable change to decide when additional work applies. A read can reuse an existing interface and needs no save. A model change that affects SQL schema calls for migration review. A new permission calls for checking the matching policy and data.
+Áp dụng mọi giai đoạn liên quan. Xác định phần việc bổ sung dựa trên thay đổi thực tế. Truy vấn đọc có thể dùng lại interface và không cần lưu. Nếu mô hình làm đổi schema SQL, kiểm tra migration. Nếu thêm quyền, đối chiếu policy và dữ liệu cấp quyền.
 
-Before handoff, trace the successful request and each changed failure path from HTTP through the affected layers and back. Record the verification performed and any blocker or unchecked path.
+Trước khi bàn giao, lần theo đường chạy thành công và từng đường lỗi bị thay đổi, từ HTTP qua các tầng liên quan rồi trở lại response. Ghi rõ kiểm tra đã thực hiện, vướng mắc và đường chạy chưa kiểm chứng.
