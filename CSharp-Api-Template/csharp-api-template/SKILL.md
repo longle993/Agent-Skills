@@ -1,36 +1,28 @@
 ---
 name: csharp-api-template
-description: Dùng khi thiết kế, triển khai, sửa hoặc review endpoint C# ASP.NET Core trong QuanLyThieuNhi, gồm hợp đồng HTTP, MediatR, phân quyền và lưu dữ liệu bằng EF Core.
+description: Use when starting, extending, repairing, or reviewing a C# ASP.NET Core Minimal API project that uses Clean Architecture, EF Core, MediatR, FluentValidation, or JWT and Identity permissions.
 ---
 
-# Mẫu API cho QuanLyThieuNhi
+# Clean Architecture cho C# Minimal API
 
-Tuân theo quy ước API của dự án và giữ hợp đồng mà bên gọi đang sử dụng. Đọc [hướng dẫn theo từng giai đoạn](references/stages.md) trước khi lập kế hoạch, viết code hoặc review. Đối chiếu mã nguồn hiện tại để nhận ra phần nào có thể làm mẫu và phần nào còn dang dở.
+Dùng skill để khởi tạo dự án, thêm endpoint, sửa lỗi, refactor hoặc review. Giữ hợp đồng của bên gọi hiện tại trong mọi thay đổi cấu trúc. Trước khi làm việc, xác định project đích và phiên bản .NET, package, EF Core provider và cơ chế xác thực từ cấu hình của repo.
 
-## Chọn mẫu theo endpoint
+## Đọc theo lớp
 
-Trước khi viết code, đọc [PLAN](PLAN.md) để phân loại yêu cầu theo luồng **thêm mới**, **chỉnh sửa** hoặc **refactor**, chọn skill cần dùng và xác định cách kiểm chứng. Khi yêu cầu có nhiều loại thay đổi, chọn luồng cho từng phần.
+| Spec | Phạm vi |
+| --- | --- |
+| [API](references/api.md) | Minimal API, request binding, OpenAPI, Serilog, ProblemDetails, JWT và permission attribute |
+| [Application](references/application.md) | Module, Contracts, MediatR, FluentValidation, interface dữ liệu và lần lưu tường minh |
+| [Domain](references/domain.md) | Entity, bất biến, trạng thái và thông tin tạo, sửa |
+| [Infrastructure](references/infrastructure.md) | EF Core, identity store, phiên, schema quyền, audit và migration |
 
-- **Endpoint nghiệp vụ mới** — Dùng `BaseController → IApiRequest.ToRequest() → MediatR → handler ở Application`. Khi cần truy cập dữ liệu, đi qua `interface ở Application → triển khai ở Persistence → AppDbContext`. Đặt quyết định nghiệp vụ trong ca sử dụng và ánh xạ HTTP ở tầng API.
-- **Endpoint hiện có** — Lần theo route, cách binding, policy và response. Giữ cách triển khai tại chỗ và hành vi mà bên gọi quan sát được, trừ phần yêu cầu cần thay đổi. `LopController` là ví dụ gọi trực tiếp `SendAsync` và ánh xạ lỗi trong action.
-- **Luồng Identity** — Theo luồng xác thực sẵn có. Ví dụ, `AuthController` giao việc đăng nhập cho `SignInManager` và có hợp đồng HTTP riêng.
+Đọc [quy trình](PLAN.md) để chọn cách làm. Với thay đổi xuyên tầng, đọc tất cả spec liên quan và lần theo luồng ví dụ Orders–Customers. Áp dụng chiều tham chiếu `Application → Domain`, `Infrastructure → Application/Domain` và `API → Application`. API tham chiếu Infrastructure tại nơi cấu hình DI. Domain độc lập với ASP.NET Core, EF Core và MediatR.
 
-## Triển khai theo TDD
+## Quy tắc chung
 
-Dùng chu trình Red–Green–Refactor cho code API mới và thay đổi hành vi. Viết test tập trung vào hành vi cần có, rồi chạy để xác nhận test thất bại đúng lý do. Triển khai phần tối thiểu để test đạt, chỉnh lại mã nếu cần và chạy lại các kiểm tra liên quan.
+- Khai báo toàn bộ nguồn dữ liệu HTTP trong `*Request.cs`. Minimal API bind bằng `[AsParameters]`, nhận handler qua DI và chỉ gọi `handler.Handler(request, ct)` trong thân endpoint. Handler API chuyển request sang command hoặc query. Middleware tạo `ProblemDetails` cho lỗi.
+- Application điều phối use case. Module trao đổi qua interface và DTO công khai của `Contracts`. Domain giữ bất biến và chuyển trạng thái của entity. Infrastructure thực thi predicate, sắp xếp và projection do Application truyền vào. `DbContext` và `IQueryable` ở Infrastructure.
+- Command handler gọi `IUnitOfWork.SaveChangesAsync(ct)` tường minh sau khi hoàn tất nghiệp vụ. Mọi entity lưu thành bản ghi riêng do dự án quản lý có `Status`, `CreatedAt`, `UpdatedAt`, `CreatedBy` và `UpdatedBy`.
+- JWT Bearer xác thực token và phiên. Identity quản lý tài khoản và role. Dùng `[Permission(function, action, allowAdmin: ...)]` cho endpoint có quyền theo action. Kiểm tra quyền hiện hành từ `SystemAction`, `Function`, `ActionInFuction`, `Roles` và `Permission`. `allowAdmin` mặc định `false`.
 
-## Các giai đoạn triển khai
-
-| Giai đoạn | Cần xác nhận |
-|---|---|
-| 1. Hợp đồng | Phương thức và đường dẫn HTTP, nguồn đầu vào, kết quả phía gọi nhận được, đối tượng được gọi, phạm vi tài nguyên và hành vi khi gửi lại request. |
-| 2. API | Kiểu request khớp từ binding và ánh xạ đến MediatR. Status, body, cấu trúc lỗi và OpenAPI thống nhất. Với `201 Created`, `Location` dẫn tới đúng tài nguyên qua GET. |
-| 3. Phân quyền | Cơ chế xác thực và policy xác định đúng ai được thao tác trên tài nguyên nào. Kiểm tra các trường hợp được phép và bị từ chối. |
-| 4. Application | Handler và validator liên quan được đăng ký, đồng nhất kiểu dữ liệu, thực thi quy tắc nghiệp vụ và truyền token hủy. |
-| 5. Domain | Tuân thủ các trường được phép sửa, chuyển trạng thái và bất biến nghiệp vụ. Mọi cập nhật thành công của bản ghi có cột `UpdatedAt` đều làm mới giá trị cột đó. |
-| 6. Persistence và đăng ký dịch vụ | Xác định điểm lưu, mô hình EF thực tế, đăng ký dịch vụ và các ràng buộc lưu trữ cần thiết. |
-| 7. Kiểm chứng | Kiểm tra các đường chạy bị ảnh hưởng. Báo kết quả, giới hạn kiểm chứng và lỗi đã có từ trước. |
-
-Áp dụng mọi giai đoạn liên quan. Xác định phần việc bổ sung dựa trên thay đổi thực tế. Truy vấn đọc có thể dùng lại interface và không cần lưu. Nếu mô hình làm đổi schema SQL, kiểm tra migration. Nếu thêm quyền, đối chiếu policy và dữ liệu cấp quyền.
-
-Trước khi bàn giao, lần theo đường chạy thành công và từng đường lỗi bị thay đổi, từ HTTP qua các tầng liên quan rồi trở lại response. Ghi rõ kiểm tra đã thực hiện, vướng mắc và đường chạy chưa kiểm chứng.
+Trước khi bàn giao, kiểm chứng bằng điểm vào thực tế. Bao phủ hợp đồng HTTP, binding và validation, kết quả phân quyền, hành vi Domain và dữ liệu đã lưu theo phạm vi thay đổi. Với refactor, so sánh cùng các ca trước và sau thay đổi.
