@@ -1,4 +1,13 @@
 {
   "testCommand": "",
-  "testPaths": []
+  "testPaths": [],
+  "workflow": {
+    "schemaVersion": 2,
+    "defaultMode": "standard",
+    "supportedModes": [
+      "fast",
+      "standard",
+      "hard"
+    ]
+  }
 }

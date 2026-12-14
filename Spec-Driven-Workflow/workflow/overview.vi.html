@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Workflow Spec-Driven 9 bước</title>
+<title>Adaptive Spec-Driven Workflow</title>
 <style>
   :root { color-scheme: light; font-family: system-ui, sans-serif; color: #182d28; background: #eef5f0; }
   body { margin: 0; }
@@ -19,73 +19,83 @@
 </head>
 <body>
 <main>
-<h1 id="workflow-spec-driven-9-buoc">Workflow Spec-Driven 9 bước</h1>
-<p><a href="README.md">Bắt đầu tính năng</a> · <a href="WORKFLOW.en.md">Quy trình EN</a> · <a href="SKILLS.md">Danh mục skill</a> · <a href="../MAP.md">Bản đồ dự án</a></p>
+<h1 id="adaptive-spec-driven-workflow">Adaptive Spec-Driven Workflow</h1>
+<p><a href="README.vi.md">Hướng dẫn bắt đầu</a> · <a href="WORKFLOW.en.md">Quy trình chính thức</a> · <a href="ROUTING.en.md">Quy tắc chọn mode</a> · <a href="PROFILES.md">Hồ sơ runtime</a></p>
+<table>
+<thead>
+<tr>
+<th>Mode</th>
+<th>Khi áp dụng</th>
+<th>Các bước</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Fast</td>
+<td>Thay đổi cục bộ, rõ hành vi, ít rủi ro và dễ hoàn tác</td>
+<td>Inspect → Implement → Verify</td>
+</tr>
+<tr>
+<td>Standard</td>
+<td>Mặc định cho tính năng hoặc thay đổi ứng dụng thông thường</td>
+<td>Specify → Plan → Build → Verify</td>
+</tr>
+<tr>
+<td>Hard</td>
+<td>Rủi ro cao như phân quyền, thay nhà cung cấp dữ liệu, thay đổi giao dịch hoặc thay đổi cơ chế kiểm soát workflow</td>
+<td>Specify → Clarify → Plan → Analyze → Tasks → Checklist → Test → Implement → Converge</td>
+</tr>
+</tbody>
+</table>
+<p>Điều phối viên kiểm tra phạm vi và rủi ro trước khi chọn mode. Khi xuất hiện rủi ro mới, dừng phần việc bị ảnh hưởng, ghi lý do nâng mode và hoàn thành các bước bổ sung. Feature đã có hồ sơ nhưng chưa có metadata tiếp tục theo Hard. Hỏi đáp và bảo trì workflow theo phạm vi được yêu cầu.</p>
+<h2 id="cac-buoc-hard">Các bước Hard</h2>
 <table>
 <thead>
 <tr>
 <th>Bước</th>
-<th>Phối hợp</th>
 <th>Kết quả</th>
 </tr>
 </thead>
 <tbody>
 <tr>
 <td>1 · Specify</td>
-<td>Agent đặc tả + bạn</td>
-<td>Hành vi, phạm vi và tiêu chí nghiệm thu</td>
+<td>Hai bản đặc tả nghiệp vụ thống nhất phạm vi, hành vi và tiêu chí nghiệm thu.</td>
 </tr>
 <tr>
 <td>2 · Clarify</td>
-<td>Agent đặc tả + bạn</td>
-<td>Chốt câu hỏi nghiệp vụ và duyệt spec EN</td>
+<td>Giải quyết điểm chưa rõ và ghi phê duyệt thực tế cho đặc tả nghiệp vụ.</td>
 </tr>
 <tr>
 <td>3 · Plan</td>
-<td>Điều phối + Tech Lead</td>
-<td>Tech Lead duyệt spec kỹ thuật và plan EN</td>
+<td>Tech Lead độc lập duyệt đặc tả kỹ thuật và kế hoạch tiếng Anh.</td>
 </tr>
 <tr>
 <td>4 · Analyze</td>
-<td>AI</td>
-<td>Đối chiếu hai spec với plan</td>
+<td>Đối chiếu tiêu chí với mã nguồn, phụ thuộc và bộ test.</td>
 </tr>
 <tr>
 <td>5 · Tasks</td>
-<td>AI</td>
-<td>Chia việc theo thứ tự và mã tiêu chí</td>
+<td>Chia việc theo thứ tự, gắn tiêu chí, đường dẫn và cách xác minh.</td>
 </tr>
 <tr>
-<td><strong>6 · Checklist</strong></td>
-<td><strong>QA · chat riêng</strong></td>
-<td>Rà độ rõ, độ đủ và liên kết giữa spec, plan và tasks</td>
+<td>6 · Checklist</td>
+<td>QA nhận bàn giao có SHA-256 trong chat dự án riêng.</td>
 </tr>
 <tr>
 <td>7 · Test</td>
-<td>Agent viết test + QA</td>
-<td>Bằng chứng chạy test và phiên bản được QA khóa</td>
+<td>Chạy test, lưu bằng chứng và khóa bộ test đã được QA duyệt.</td>
 </tr>
 <tr>
 <td>8 · Implement</td>
-<td>Agent triển khai</td>
-<td>Mã nguồn, kết quả chạy test và kiểm tra khóa</td>
+<td>Kiểm tra khóa trước và sau khi sửa, lưu kết quả chạy test đúng phiên bản.</td>
 </tr>
 <tr>
-<td><strong>9 · Converge</strong></td>
-<td><strong>Reviewer · chat riêng khác</strong></td>
-<td>Xác minh từng tiêu chí và chuyển phần thiếu về đúng bước</td>
+<td>9 · Converge</td>
+<td>Reviewer vào một chat dự án riêng khác, tối đa ba vòng. Vòng đầu dùng thay đổi chưa commit. Vòng sau dùng đúng commit sửa lỗi.</td>
 </tr>
 </tbody>
 </table>
-<h2 id="tai-lieu-va-ban-giao">Tài liệu và bàn giao</h2>
-<ul>
-<li>Agent chỉ đọc bản EN khi chạy workflow, kể cả khi QA và Converge. Khi duyệt, dùng bản EN. Bản VI và HTML dành để bạn tra cứu.</li>
-<li>Xem <a href="README.vi.md#bi%E1%BB%83u-m%E1%BA%ABu">các mẫu EN/VI</a> để viết spec nghiệp vụ, spec kỹ thuật, plan và skill.</li>
-<li>Mở chat theo <a href="templates/handoff-checklist.md">mẫu Checklist EN</a> và <a href="templates/handoff-converge.md">mẫu Converge EN</a>. Xem hướng dẫn đầy đủ trong <a href="WORKFLOW.vi.md">quy trình VI</a>.</li>
-<li>Converge tối đa ba vòng, chỉ review diff mới và gom lỗi mới theo loại. Lỗi cũ chỉ cập nhật trạng thái theo mã. Cờ đỏ bảo mật phải được sửa và xác minh trước khi nghiệm thu.</li>
-<li>Vòng 1 dùng <code>/review</code> → <code>Review uncommitted changes</code>. Vòng 2 và 3 chọn <code>Review a commit</code> và đúng commit sửa lỗi. Reviewer chỉ báo lỗi. Hết vòng 3 mà vẫn <code>FAIL</code> thì dừng và báo bạn.</li>
-<li>Khi cần sửa test đã khóa, quay lại bước 7 và chờ QA duyệt bộ test mới.</li>
-</ul>
+<p>Fast và Standard vẫn tuân theo các phê duyệt, khóa và kiểm tra hiện hành. Có thể dùng bản chụp có SHA-256 làm bằng chứng trạng thái đã test khi chạy Fast hoặc Standard trong dự án không có Git. Chỉ ghi PASS khi đủ bằng chứng hiện hành và mọi kiểm tra bắt buộc đều đạt.</p>
 
 </main>
 </body>
