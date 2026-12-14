@@ -1,6 +1,6 @@
 ---
 name: csharp-api-template
-description: Use when starting, extending, repairing, or reviewing a C# ASP.NET Core Minimal API project that uses Clean Architecture, EF Core, MediatR, FluentValidation, or JWT and Identity permissions.
+description: Use when starting, extending, repairing, or reviewing a C# ASP.NET Core Minimal API project that uses Clean Architecture, EF Core, MediatR, FluentValidation, or JWT and Identity permissions. Includes Roslyn analyzer setup for the API solution.
 ---
 
 # Clean Architecture cho C# Minimal API
@@ -17,6 +17,8 @@ Dùng skill để khởi tạo dự án, thêm endpoint, sửa lỗi, refactor h
 | [Infrastructure](references/infrastructure.md) | EF Core, identity store, phiên, schema quyền, audit và migration |
 
 Đọc [quy trình](PLAN.md) để chọn cách làm. Với thay đổi xuyên tầng, đọc tất cả spec liên quan và lần theo luồng ví dụ Orders–Customers. Áp dụng chiều tham chiếu `Application → Domain`, `Infrastructure → Application/Domain` và `API → Application`. API tham chiếu Infrastructure tại nơi cấu hình DI. Domain độc lập với ASP.NET Core, EF Core và MediatR.
+
+Đọc [Roslyn analyzers](references/analyzers.md) khi khởi tạo solution, bổ sung phân tích tĩnh hoặc xử lý diagnostic trong build và CI.
 
 ## Quy tắc chung
 

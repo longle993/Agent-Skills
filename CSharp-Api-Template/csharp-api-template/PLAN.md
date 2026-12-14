@@ -17,10 +17,11 @@ Với yêu cầu hỗn hợp, ghi rõ phần đổi hành vi và phần đổi c
 ## Khởi tạo
 
 1. Chốt framework, package và provider theo repo đích. Tạo solution và bốn project `Domain`, `Application`, `Infrastructure`, `API`. Đặt các tham chiếu theo [mục lục skill](SKILL.md).
-2. Đặt module, Contracts, port, validators và MediatR pipeline ở Application. Đặt bất biến, entity và trạng thái ở Domain. Chuẩn bị interface thời gian UTC và định danh tác nhân đáng tin cậy.
-3. Ở Infrastructure, cấu hình provider, scoped `DbContext`, repository, unit of work, Identity, phiên, quyền, audit và migration. Khởi tạo mã chức năng, action và role theo chính sách của dự án.
-4. Ở API, dùng `Program.cs` làm nơi cấu hình DI, Serilog, exception middleware, ProblemDetails, xác thực và authorization. Map các nhóm endpoint Minimal API và metadata OpenAPI.
-5. Áp dụng migration lên database phát triển hoặc kiểm thử. Chạy một lát cắt đủ bốn lớp. Kiểm tra một request hợp lệ, một lỗi validation, một ca bị từ chối quyền và bản ghi đọc lại từ database.
+2. Thiết lập [Roslyn analyzers](references/analyzers.md) tại thư mục chung của các project và kiểm tra diagnostic trong `dotnet build`.
+3. Đặt module, Contracts, port, validators và MediatR pipeline ở Application. Đặt bất biến, entity và trạng thái ở Domain. Chuẩn bị interface thời gian UTC và định danh tác nhân đáng tin cậy.
+4. Ở Infrastructure, cấu hình provider, scoped `DbContext`, repository, unit of work, Identity, phiên, quyền, audit và migration. Khởi tạo mã chức năng, action và role theo chính sách của dự án.
+5. Ở API, dùng `Program.cs` làm nơi cấu hình DI, Serilog, exception middleware, ProblemDetails, xác thực và authorization. Map các nhóm endpoint Minimal API và metadata OpenAPI.
+6. Áp dụng migration lên database phát triển hoặc kiểm thử. Chạy một lát cắt đủ bốn lớp. Kiểm tra một request hợp lệ, một lỗi validation, một ca bị từ chối quyền và bản ghi đọc lại từ database.
 
 ## Thêm mới hoặc chỉnh sửa
 
